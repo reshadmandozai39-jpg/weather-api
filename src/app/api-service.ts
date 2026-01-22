@@ -38,11 +38,11 @@ export class ApiService {
     params.set('hourly', 'temperature_2m,relative_humidity_2m');
     const response = await fetch(`${this.url}?${params.toString()}`);
     const weatherData = await response.json();
-    console.log(weatherData);
+
     const temperature = weatherData.hourly.temperature_2m;
     const time = weatherData.hourly.time;
     const humidity = weatherData.hourly.relative_humidity_2m;
-    console.log(temperature);
+
     return { temperature, time, humidity };
   }
 }

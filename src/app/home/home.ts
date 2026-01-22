@@ -22,18 +22,14 @@ export class Home {
   }
 
   loadWeather(days: number): void {
-    console.log('loading weather for ', days, ' days');
     this.days.set(days);
 
     this.apiService.getWeather(days).then((response) => {
-      console.log('temperatures', response);
-
       const data = response.temperature.map((temperature, index) => ({
         temperature: temperature,
         time: response.time[index],
         humidity: response.humidity[index],
       }));
-      console.log(data);
 
       this.chartOptions.set({
         data,
@@ -48,6 +44,9 @@ export class Home {
             xName: 'time',
             stroke: 'red',
             strokeWidth: 2,
+            marker: {
+              fill: 'red',
+            },
           },
           {
             type: 'line',
@@ -58,6 +57,9 @@ export class Home {
             xName: 'time',
             stroke: 'blue',
             strokeWidth: 2,
+            marker: {
+              fill: 'blue',
+            },
           },
         ],
 
