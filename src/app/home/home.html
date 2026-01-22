@@ -1,0 +1,17 @@
+<div class="page">
+  <h2>Graph time for {{ days() }} days</h2>
+  <button (click)="loadWeather(1)">1 Tag</button>
+  <button (click)="loadWeather(3)">3 Tage</button>
+  <button (click)="loadWeather(7)">7 Tage</button>
+  @if (chartOptions()) {
+    <div style="min-height: 0">
+      <ag-charts class="chart" [options]="chartOptions()"></ag-charts>
+    </div>
+  }
+</div>
+
+<!-- <div class="dog">
+  @if (imageUrl()) {
+    <img [src]="imageUrl()" alt="Random Dog" width="300" />
+  }
+</div> -->
