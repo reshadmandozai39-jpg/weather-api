@@ -31,22 +31,14 @@ export class Home {
       const data = response.temperature.map((temperature, index) => ({
         temperature: temperature,
         time: response.time[index],
+        humidity: response.humidity[index],
       }));
+      console.log(data);
 
       this.chartOptions.set({
         data,
         title: { text: 'Temperature', color: 'blue' },
-        // subtitle: { text: 'Date from 2025' },
-        // legend: {
-        //   enabled: true,
-        //   position: 'top',
-        //   toggleSeries: true,
-        // },
-        zoom: {
-          autoScaling: {
-            enabled: false,
-          },
-        },
+
         series: [
           {
             type: 'line',
@@ -54,12 +46,18 @@ export class Home {
             yName: 'Temperature',
             xKey: 'time',
             xName: 'time',
-            stroke: 'pink',
+            stroke: 'red',
             strokeWidth: 2,
-            marker: {
-              size: 4,
-              fill: 'black',
-            },
+          },
+          {
+            type: 'line',
+            yKey: 'humidity',
+            yName: 'Humidity',
+            yKeyAxis: 'ySecondary',
+            xKey: 'time',
+            xName: 'time',
+            stroke: 'blue',
+            strokeWidth: 2,
           },
         ],
 
@@ -77,9 +75,18 @@ export class Home {
           y: {
             label: {
               minSpacing: 10,
-              color: 'black ',
+              color: 'black',
               formatter: (param) => {
                 return param.value + '°C';
+              },
+            },
+          },
+          ySecondary: {
+            label: {
+              minSpacing: 10,
+              color: 'black',
+              formatter: (param) => {
+                return param.value + '%';
               },
             },
           },

@@ -28,7 +28,9 @@ export class ApiService {
 
   //'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,weather_code,wind_speed_10m';
 
-  async getWeather(length: number): Promise<{ temperature: number[]; time: string[] }> {
+  async getWeather(
+    length: number,
+  ): Promise<{ temperature: number[]; time: string[]; humidity: number[] }> {
     const params = new URLSearchParams();
     params.set('longitude', '7.4474');
     params.set('latitude', '46.9480');
@@ -39,7 +41,8 @@ export class ApiService {
     console.log(weatherData);
     const temperature = weatherData.hourly.temperature_2m;
     const time = weatherData.hourly.time;
+    const humidity = weatherData.hourly.relative_humidity_2m;
     console.log(temperature);
-    return { temperature, time };
+    return { temperature, time, humidity };
   }
 }
