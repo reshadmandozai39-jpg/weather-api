@@ -33,7 +33,13 @@ export class Home {
 
       this.chartOptions.set({
         data,
-        title: { text: 'Temperature', color: 'blue' },
+
+        title: { text: 'Temperature and Humidity', color: 'black' },
+
+        subtitle: { text: 'year: 2026' },
+        background: {
+          fill: 'white',
+        },
 
         series: [
           {
@@ -55,10 +61,11 @@ export class Home {
             yKeyAxis: 'ySecondary',
             xKey: 'time',
             xName: 'time',
-            stroke: 'blue',
+            stroke: '#007BFF',
             strokeWidth: 2,
+
             marker: {
-              fill: 'blue',
+              fill: '#007BFF',
             },
           },
         ],
